@@ -1,0 +1,381 @@
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #FFF1DA;
+    font-family: "Microsoft JhengHei", sans-serif;
+    color: #49352A;
+}
+
+.app {
+    max-width: 450px;
+    margin: auto;
+    padding: 20px;
+    text-align: center;
+}
+
+#room {
+    background: #F4E0C6;
+    border-radius: 24px;
+    height: 220px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#robot {
+    font-size: 90px;
+}
+
+#message {
+    background: white;
+    padding: 18px;
+    border-radius: 16px;
+}
+
+button {
+    width: 100%;
+    padding: 15px;
+    margin: 8px 0;
+    border: none;
+    border-radius: 15px;
+    font-size: 18px;
+    color: #49352A;
+    cursor: pointer;
+}
+
+#eatButton {
+    background: #F6BD60;
+}
+
+#randomButton {
+    background: #CDB4DB;
+}
+
+#settingsButton {
+    background: #84A59D;
+}
+.app h1 {
+    color: #49352A !important;
+}
+
+#message {
+    white-space: pre-line;
+}
+#mealMenu button {
+    background: #F7E7A1;
+}
+
+#nightMealButton {
+    background: #CDB4DB !important;
+}
+
+#settingsPanel {
+    background: white;
+    border-radius: 16px;
+    padding: 15px;
+    margin-top: 10px;
+    color: #49352A;
+}
+
+#settingsPanel label {
+    display: block;
+    padding: 10px;
+    text-align: left;
+}
+
+[hidden] {
+    display: none !important;
+}
+#categoryMenu {
+    background: #FFFFFF;
+    padding: 15px;
+    border-radius: 16px;
+    margin-top: 10px;
+    color: #49352A;
+}
+
+#categoryButtons button {
+    background: #F7E7A1;
+}
+
+#backButton {
+    background: #E8DDD0;
+}
+#wheelPanel {
+    background: #FFFFFF;
+    border-radius: 16px;
+    padding: 15px;
+    margin-top: 10px;
+    color: #49352A;
+}
+
+#wheelCanvas {
+    width: 100%;
+    max-width: 400px;
+    height: auto;
+}
+
+#spinButton {
+    background: #F6BD60;
+}
+
+#blindButton {
+    background: #CDB4DB;
+}
+
+#wheelBackButton {
+    background: #E8DDD0;
+}
+.app h3 {
+    color: #49352A !important;
+}
+#budgetPanel {
+    background: white;
+    border-radius: 16px;
+    padding: 18px;
+    margin-top: 20px;
+    text-align: left;
+    color: #49352A;
+}
+
+#dailyBudget {
+    width: 100%;
+    padding: 12px;
+    margin-top: 10px;
+    border: 1px solid #DCC8B0;
+    border-radius: 12px;
+    font-size: 20px;
+    background: #FFF9EF;
+    color: #49352A;
+}
+
+#budgetPresets {
+    display: flex;
+    gap: 6px;
+}
+
+#budgetPresets button {
+    background: #F4E0C6;
+    font-size: 14px;
+    padding: 8px;
+}
+#planButton {
+    background: #F6BD60;
+    font-size: 16px;
+}
+
+.meal-card {
+    background: #FFF9EF;
+    border: 1px solid #E8DDD0;
+    border-radius: 14px;
+    padding: 15px;
+    margin-top: 10px;
+}
+
+.meal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.meal-name {
+    font-size: 14px;
+    color: #987B60;
+}
+
+.meal-food {
+    font-size: 17px;
+    font-weight: bold;
+}
+
+.meal-price {
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.meal-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 8px;
+}
+
+.meal-actions button {
+    width: auto;
+    background: #E8DDD0;
+    font-size: 13px;
+    padding: 6px 12px;
+}
+#budgetSummary {
+    border-top: 1px solid #E8DDD0;
+    margin-top: 20px;
+    padding-top: 10px;
+}
+
+.budget-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 14px;
+}
+
+.budget-row strong {
+    display: block;
+    font-size: 26px;
+    margin-top: 6px;
+}
+
+#remainingAmount,
+#finalAmount {
+    color: #43816B;
+}
+
+#budgetBar {
+    display: flex;
+    height: 12px;
+    background: #E8DDD0;
+    border-radius: 10px;
+    overflow: hidden;
+    margin-top: 15px;
+}
+
+#spentBar {
+    background: #84A59D;
+    width: 0%;
+    transition: width 0.4s;
+}
+
+#plannedBar {
+    background: #F6BD60;
+    width: 0%;
+    transition: width 0.4s;
+}
+
+.budget-legend {
+    font-size: 12px;
+}
+
+#budgetWarning {
+    color: #C94C4C;
+    font-weight: bold;
+    font-size: 14px;
+}
+.meal-food-input,
+.meal-price-input {
+    padding: 8px;
+    border: 1px solid #DCC8B0;
+    border-radius: 8px;
+    background: white;
+    color: #49352A;
+    font-size: 16px;
+}
+
+.meal-food-input {
+    width: 100%;
+    margin-top: 5px;
+}
+
+.meal-price-input {
+    width: 85px;
+}
+
+.meal-header {
+    gap: 10px;
+}
+
+.meal-card input:disabled {
+    background: #E8DDD0;
+    opacity: 0.8;
+}
+#recordPopup {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.35);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+}
+
+.record-box {
+    background: #FFF9EF;
+    color: #49352A;
+    border-radius: 20px;
+    padding: 20px;
+    width: 80%;
+    max-width: 300px;
+    text-align: center;
+}
+
+#recordLunch {
+    background: #F6BD60;
+}
+
+#recordDinner {
+    background: #CDB4DB;
+}
+
+#recordCancel {
+    background: #E8DDD0;
+}
+#recordBreakfast {
+    background: #F7E7A1;
+}
+
+#recordNight {
+    background: #B8C0FF;
+}
+#foodInfo {
+    background: #FFF9EF;
+    color: #49352A;
+    border-radius: 16px;
+    padding: 15px;
+    margin-top: 15px;
+}
+
+#mapButton {
+    background: #84A59D;
+    color: white;
+}
+
+#menuButton {
+    background: #F6BD60;
+}
+/* 店家推薦卡片 */
+
+.restaurant-card {
+    background: #FFFFFF;
+    border: 1px solid #E8D5BC;
+    border-radius: 15px;
+    padding: 15px;
+    margin: 12px 0;
+    text-align: left;
+}
+
+.restaurant-card h4 {
+    color: #49352A;
+    font-size: 17px;
+    margin: 0 0 10px;
+}
+
+.restaurant-card p {
+    color: #80634E;
+    font-size: 14px;
+    line-height: 1.6;
+    margin: 6px 0;
+}
+
+.restaurant-card a {
+    display: block;
+    background: #84A59D;
+    color: white;
+    text-decoration: none;
+    text-align: center;
+    padding: 10px;
+    border-radius: 10px;
+    margin-top: 12px;
+}

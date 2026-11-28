@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>飯飯機器人</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <main class="app">
+
+        <h1>🍚 飯飯機器人</h1>
+
+        <!-- 未來的2D房間及3D機器人 -->
+        <div id="room">
+            <div id="robot">🤖</div>
+        </div>
+
+        <!-- 機器人說話區 -->
+        <p id="message">
+            主人！今天想吃什麼呢？
+        </p>
+
+        <!-- 餐點及店家資訊 -->
+        <div id="foodInfo" hidden>
+
+        <h3 id="foodInfoTitle"></h3>
+
+        <p>📍 中原大學周邊店家</p>
+        <div id="restaurantList"></div>
+
+        <button id="mapButton">
+           🗺️ 查看附近店家位置
+        </button>
+
+        <button id="menuButton">
+           📋 查看菜單及價格資訊
+        </button>
+
+        </div>
+
+        <!-- 吃飯按鈕 -->
+        <button id="eatButton">🍚 吃飯</button>
+
+        <!-- 用餐時段選單 -->
+        <div id="mealMenu" hidden>
+
+            <button id="breakfastButton">
+                🌤️ 早餐類
+            </button>
+
+            <button id="mainMealButton">
+                ☀️ 午餐晚餐類
+            </button>
+
+            <button id="nightMealButton">
+                🌙 消夜類
+            </button>
+
+        </div>
+
+                <!-- 食物分類選單 -->
+        <div id="categoryMenu" hidden>
+
+            <h3 id="categoryTitle">選擇食物</h3>
+
+            <div id="categoryButtons"></div>
+
+            <button id="backButton">↩ 返回上一頁</button>
+
+        </div>
+
+        <!-- 抽盲按鈕 -->
+        <button id="randomButton">🎲 抽盲</button>
+
+        <!-- 轉盤介面 -->
+        <div id="wheelPanel" hidden>
+
+            <h3 id="wheelTitle">選餐轉盤</h3>
+
+            <canvas id="wheelCanvas"
+                    width="400"
+                    height="400">
+            </canvas>
+
+            <p id="wheelResult">
+                按下開始轉盤，決定今天吃什麼！
+            </p>
+
+            <button id="spinButton">🎡 開始轉盤</button>
+
+            <button id="blindButton">🎲 分類抽盲</button>
+
+            <button id="wheelBackButton">↩ 返回分類</button>
+
+        </div>
+
+        <!-- 設定按鈕 -->
+        <button id="settingsButton">⚙️ 設定</button>
+
+        <!-- 設定面板 -->
+        <div id="settingsPanel" hidden>
+
+            <h3>用餐設定</h3>
+
+            <label>
+                <input type="checkbox" id="nightToggle" checked>
+                啟用消夜功能
+            </label>
+
+            <label>
+                <input type="checkbox" id="budgetToggle" checked>
+                消夜納入預算
+            </label>
+            <hr>
+
+            <h3>🔔 吃飯提醒</h3>
+
+            <label>
+            <input type="checkbox" id="reminderToggle" checked>
+             開啟吃飯提醒
+            </label>
+
+            <label>
+             早餐提醒
+            <input type="time" id="breakfastTime" value="08:00">
+            </label>
+
+            <label>
+             午餐提醒
+            <input type="time" id="lunchTime" value="12:00">
+            </label>
+
+            <label>
+             晚餐提醒
+            <input type="time" id="dinnerTime" value="18:00">
+            </label>
+
+        </div>
+        <!-- 每日飲食預算 -->
+        <div id="budgetPanel">
+
+            <h3>💰 今日飲食預算</h3>
+
+            <label for="dailyBudget">
+                今日總預算（NT$）
+            </label>
+
+            <input type="number"
+                   id="dailyBudget"
+                   min="0"
+                   value="250">
+
+            <div id="budgetPresets">
+
+                <button data-budget="150">$150</button>
+                <button data-budget="210">$210</button>
+                <button data-budget="250">$250</button>
+                <button data-budget="300">$300</button>
+
+            </div>
+            <!-- 自動搭配三餐 -->
+            <button id="planButton">
+                🔀 幫我搭配今日三餐
+            </button>
+
+            <!-- 三餐卡片顯示區 -->
+            <div id="mealCards"></div>
+               <!-- 預算統計 -->
+            <div id="budgetSummary">
+
+                <h3>今日預算紀錄</h3>
+
+                <div class="budget-row">
+                    <div>
+                        已用金額
+                        <strong id="spentAmount">$0</strong>
+                    </div>
+
+                    <div>
+                        實際剩餘金額
+                        <strong id="remainingAmount">$250</strong>
+                    </div>
+                </div>
+
+                <!-- 雙色進度條 -->
+                <div id="budgetBar">
+                    <div id="spentBar"></div>
+                    <div id="plannedBar"></div>
+                </div>
+
+                <p class="budget-legend">
+                    🟢 已花費　🟠 預計花費
+                </p>
+
+                <p>
+                    預計花費：
+                    <strong id="plannedAmount">$0</strong>
+                </p>
+
+                <p>
+                    全部吃完預計剩餘：
+                    <strong id="finalAmount">$250</strong>
+                </p>
+
+                <p id="budgetWarning"></p>
+
+            </div>
+        </div>
+        <!-- 選擇記帳餐別 -->
+<div id="recordPopup" hidden>
+
+    <div class="record-box">
+
+        <h3>📒 要記入哪一餐呢？</h3>
+
+        <p id="recordFood"></p>
+
+        <button id="recordBreakfast" hidden>
+            🌤️ 記入早餐
+        </button>
+
+        <button id="recordLunch">
+            ☀️ 記入午餐
+        </button>
+
+        <button id="recordDinner">
+            🌙 記入晚餐
+        </button>
+        <button id="recordNight" hidden>
+            🍢 記入消夜
+        </button>
+
+        <button id="recordCancel">
+            這次不記錄
+        </button>
+
+    </div>
+
+</div>
+
+    </main>
+
+    <script src="restaurants.js"></script>
+    <script src="script.js"></script>
+
+</body>
+</html>

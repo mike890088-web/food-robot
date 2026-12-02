@@ -445,3 +445,68 @@ button {
     max-height: 65vh;
     border-radius: 10px;
 }
+<!-- 第三個彩蛋 -->
+<button id="musicEggButton">♫</button>
+
+<div id="musicEggPopup" hidden>
+
+    <div class="easterEggContent">
+
+        <button id="closeMusicEgg">✕</button>
+
+        <video id="musicEggVideo"
+               src="music_egg.mp4"
+               controls
+               playsinline
+               preload="none">
+        </video>
+
+    </div>
+
+</div>
+/* 第三個彩蛋：音符按鈕 */
+#musicEggButton {
+    position: fixed;
+    right: 12px;
+    top: 12px;
+    background: transparent;
+    border: none;
+    font-size: 18px;
+    opacity: 0.3;
+    cursor: pointer;
+    z-index: 999;
+}
+
+#musicEggButton:hover {
+    opacity: 1;
+}
+
+/* 第三個彩蛋的彈出視窗 */
+#musicEggPopup {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.75);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 10000;
+}
+
+#musicEggPopup[hidden] {
+    display: none;
+}
+
+/* 關閉按鈕 */
+#closeMusicEgg {
+    position: absolute;
+    top: 5px;
+    right: 5px;
+    cursor: pointer;
+}
+
+/* 影片播放器 */
+#musicEggVideo {
+    width: 100%;
+    max-height: 65vh;
+    border-radius: 10px;
+}

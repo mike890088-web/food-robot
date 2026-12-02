@@ -1017,3 +1017,28 @@ closeSnowEgg.addEventListener("click", function () {
 
     snowEggVideo.currentTime = 0;
 });
+// 第三個彩蛋
+const musicEggButton = document.getElementById("musicEggButton");
+const musicEggPopup = document.getElementById("musicEggPopup");
+const musicEggVideo = document.getElementById("musicEggVideo");
+const closeMusicEgg = document.getElementById("closeMusicEgg");
+
+// 點擊音符
+musicEggButton.addEventListener("click", function () {
+    musicEggPopup.hidden = false;
+
+    musicEggVideo.currentTime = 0;
+
+    musicEggVideo.play().catch(function () {
+        console.log("請手動點擊播放");
+    });
+});
+
+// 關閉彩蛋
+closeMusicEgg.addEventListener("click", function () {
+    musicEggPopup.hidden = true;
+
+    musicEggVideo.pause();
+
+    musicEggVideo.currentTime = 0;
+});

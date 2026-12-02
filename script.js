@@ -968,3 +968,27 @@ function checkMealTime() {
 }
 
 setInterval(checkMealTime, 1000);
+// 隱藏彩蛋
+const easterEggButton = document.getElementById("easterEggButton");
+const easterEggPopup = document.getElementById("easterEggPopup");
+const easterEggVideo = document.getElementById("easterEggVideo");
+const closeEasterEgg = document.getElementById("closeEasterEgg");
+
+// 開啟彩蛋
+easterEggButton.addEventListener("click", function () {
+
+    easterEggPopup.hidden = false;
+
+    easterEggVideo.src =
+        "https://www.youtube.com/embed/dQw4w9WgXcQ?autoplay=1";
+
+});
+
+// 關閉彩蛋
+closeEasterEgg.addEventListener("click", function () {
+
+    easterEggPopup.hidden = true;
+
+    easterEggVideo.src = "about:blank";
+
+});

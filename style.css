@@ -399,3 +399,49 @@ button {
         </iframe>
 
     </div>
+/* 第二個彩蛋：雪花按鈕 */
+#snowEggButton {
+    position: fixed;
+    left: 12px;
+    top: 12px;
+    background: transparent;
+    border: none;
+    font-size: 18px;
+    opacity: 0.3;
+    cursor: pointer;
+    z-index: 999;
+}
+
+#snowEggButton:hover {
+    opacity: 1;
+}
+
+/* 第二個彩蛋的彈出視窗 */
+#snowEggPopup {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.75);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 10000;
+}
+
+#snowEggPopup[hidden] {
+    display: none;
+}
+
+/* 關閉按鈕 */
+#closeSnowEgg {
+    position: absolute;
+    top: 5px;
+    right: 5px;
+    cursor: pointer;
+}
+
+/* MP4 影片播放器 */
+#snowEggVideo {
+    width: 100%;
+    max-height: 65vh;
+    border-radius: 10px;
+}

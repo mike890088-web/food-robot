@@ -992,3 +992,28 @@ closeEasterEgg.addEventListener("click", function () {
     easterEggVideo.src = "about:blank";
 
 });
+// 第二個彩蛋：劉德華解凍
+const snowEggButton = document.getElementById("snowEggButton");
+const snowEggPopup = document.getElementById("snowEggPopup");
+const snowEggVideo = document.getElementById("snowEggVideo");
+const closeSnowEgg = document.getElementById("closeSnowEgg");
+
+// 點擊雪花
+snowEggButton.addEventListener("click", function () {
+    snowEggPopup.hidden = false;
+
+    snowEggVideo.currentTime = 0;
+
+    snowEggVideo.play().catch(function () {
+        console.log("請手動點擊播放");
+    });
+});
+
+// 關閉彩蛋
+closeSnowEgg.addEventListener("click", function () {
+    snowEggPopup.hidden = true;
+
+    snowEggVideo.pause();
+
+    snowEggVideo.currentTime = 0;
+});
